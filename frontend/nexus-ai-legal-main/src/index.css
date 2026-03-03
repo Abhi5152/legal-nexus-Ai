@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   GLOBAL THEME (APP)
+========================= */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 5%;
+
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 9%;
+
+    /* Destructive (Red) */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Warning (Amber/Orange) */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --radius: 0.5rem;
+
+    /* 🔥 SIDEBAR (BLACK – FIX) */
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 0 0% 98%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z" fill="none" stroke="%236B6B6B" stroke-width="1.5"/></svg>'), auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  .cursor-pointer {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z" fill="%236B6B6B" stroke="%236B6B6B" stroke-width="1.5"/></svg>'), pointer;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z" fill="none" stroke="%236B6B6B" stroke-width="1.5"/></svg>'), text;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* =========================
+   LANDING / AUTH THEME
+========================= */
+@layer utilities {
+  .landing-gradient {
+    background: linear-gradient(135deg,
+        hsl(0 0% 5%) 0%,
+        hsl(0 0% 15%) 100%);
+  }
+
+  .landing-text {
+    color: hsl(0 0% 98%);
+  }
+
+  .landing-text-muted {
+    color: hsl(0 0% 98% / 0.75);
+  }
+}
+
+/* =========================
+   AI MESSAGE CONTENT STYLES
+========================= */
+.ai-message-content {
+  @apply text-sm leading-relaxed;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Headers use the serif font for legal document feel */
+.ai-message-content h1,
+.ai-message-content h2,
+.ai-message-content h3,
+.ai-message-content h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Smooth paragraph spacing */
+.ai-message-content p+p {
+  @apply mt-2;
+}
+
+/* List counter for ordered lists */
+.ai-message-content ol {
+  counter-reset: list-item;
+}
+
+/* Legal-style blockquotes with accent border */
+.ai-message-content blockquote {
+  @apply transition-all duration-200;
+}
+
+.ai-message-content blockquote:hover {
+  @apply border-l-accent;
+}
+
+/* Code blocks with subtle styling */
+.ai-message-content code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+/* Table hover effects */
+.ai-message-content tr {
+  @apply transition-colors duration-150;
+}
+
+.ai-message-content tbody tr:hover {
+  @apply bg-muted/30;
+}
+
+/* Smooth link transitions */
+.ai-message-content a {
+  @apply transition-colors duration-200;
+}
